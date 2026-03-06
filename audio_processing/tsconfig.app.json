@@ -1,0 +1,35 @@
+{
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
+    "target": "ES2022",
+    "useDefineForClassFields": true,
+    "lib": [
+      "ES2022", // ES2022 is the latest version of the ECMAScript specification
+      "DOM", // DOM is the Document Object Model
+      "DOM.Iterable", // DOM.Iterable is the DOM Iterable interface
+      "WebWorker" // WebWorker is the Web Worker interface
+    ],
+    "module": "ESNext", // ESNext is the latest version of the ECMAScript module specification
+    "types": [
+      "vite/client" // Vite the a build tool used with a blueprint for modern web applications
+    ],
+    "skipLibCheck": true,
+    /* Bundler mode */
+    "moduleResolution": "bundler", // Bundler mode is the default mode for Vite
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+    "jsx": "react-jsx", // React JSX is the default JSX dialect for React
+    /* Linting */
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "erasableSyntaxOnly": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedSideEffectImports": true
+  },
+  "include": [
+    "src"
+  ]
+}

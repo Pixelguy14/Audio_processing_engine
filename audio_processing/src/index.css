@@ -1,0 +1,109 @@
+@import url('https://fonts.googleapis.com/css2?family=Michroma&family=JetBrains+Mono:wght@400;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-michroma: "Michroma", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --color-cyber-purple: #9d4edd;
+  --color-cyber-blue: #3a86ff;
+  --color-cyber-lime: #ccff00;
+  --color-obsidian: rgba(10, 10, 10, 0.8);
+  --color-obsidian-border: #334455;
+
+  --animate-parallax: parallax 20s ease-in-out infinite alternate;
+
+  @keyframes parallax {
+    from {
+      transform: translate(-1%, -1%);
+    }
+
+    to {
+      transform: translate(1%, 1%);
+    }
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-[#050505] text-[#cccccc] font-mono antialiased overflow-hidden;
+    margin: 0;
+    height: 100dvh;
+    min-height: 100dvh;
+  }
+}
+
+@layer components {
+
+  /* Hard-Action Button */
+  .btn-hard {
+    @apply relative inline-flex items-center justify-center px-6 py-3 bg-white text-black border-2 border-black font-michroma font-bold uppercase text-[14px] transition-none cursor-pointer;
+    box-shadow: 4px 4px 0px 0px #334455;
+  }
+
+  .btn-hard:hover {
+    @apply bg-black text-white;
+  }
+
+  .btn-hard:active {
+    @apply translate-x-[2px] translate-y-[2px];
+    box-shadow: 2px 2px 0px 0px #334455;
+  }
+
+  /* Glass Panel */
+  .glass-panel {
+    @apply bg-obsidian border border-obsidian-border backdrop-blur-md relative;
+    contain: layout size;
+  }
+
+  /* Cyber Input */
+  .cyber-input {
+    @apply bg-white/10 border-b-2 border-black px-4 py-2 outline-none transition-all font-mono;
+  }
+
+  .cyber-input:focus {
+    @apply bg-cyber-lime text-black border-black;
+  }
+
+  /* DR-11 Toggle */
+  .dr11-toggle {
+    @apply size-6 border-2 border-obsidian-border flex items-center justify-center text-[8px] font-bold transition-colors cursor-pointer;
+  }
+
+  .dr11-toggle.active {
+    @apply bg-cyber-blue border-cyber-blue text-white;
+  }
+
+  /* Parallax Background */
+  .bg-parallax {
+    @apply fixed inset-0 -z-10 overflow-hidden;
+    will-change: transform;
+  }
+
+  .bg-orb {
+    @apply absolute rounded-full blur-[120px] opacity-20 animate-parallax;
+  }
+
+  .vertical-text {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+  }
+}
+
+/* Scrollbar Utility */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(58, 134, 255, 0.3) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-cyber-blue/30 hover:bg-cyber-blue/50;
+}

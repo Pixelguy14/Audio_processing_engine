@@ -1,0 +1,8 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.button-clicked {
+    /* Increased contrast for clicked state */
+    @apply border-slate-400 text-slate-600 transition-all rounded-lg hover:border-primary/95 cursor-pointer shadow-lg;
+}
